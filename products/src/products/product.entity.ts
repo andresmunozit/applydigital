@@ -5,7 +5,7 @@ export class Product {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column()
+    @Column({ unique: true })
     sku: string;
 
     @Column()
@@ -23,8 +23,16 @@ export class Product {
     @Column()
 	color: string;
 
-    @Column()
-	price: number;
+    @Column({
+        type: 'numeric',
+        precision: 12,
+        scale: 2,
+        transformer: {
+            to: (value: number) => value,
+            from: (value: string) => (value === null ? null : parseFloat(value)),
+        },
+    })
+    price: number;
 
     @Column()
 	currency: string;
