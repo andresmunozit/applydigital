@@ -43,3 +43,17 @@ id  |   sku    |          name           |   brand   |      model      |  catego
 (100 rows)
 
 ```
+
+To be able to test the products api:
+- Import in your local Postman the collection `products/applydigital.postman_collection.json`
+- In Postman define the environment variables, you will need the following:
+```
+CONTENTFUL_SPACE_ID=
+CONTENTFUL_ACCESS_TOKEN=
+CONTENTFUL_ENVIRONMENT=
+CONTENTFUL_CONTENT_TYPE=
+BASE_URL=http://localhost:3000
+
+```
+- In the Postman collection go to the `products/products` request and test using the different
+query param filters
