@@ -61,3 +61,78 @@ the different query param filters
 - In the Postman collection go to the `products/DELETE products` for example `/api/products/57`.
 Soft delete has being implemented. When a product has the field `deletedAt` set, it won't be
 shown on product listing
+
+## Authentication Endpoints
+
+The API now includes JWT-based authentication. You must sign up and log in to access protected routes such as the reports API.
+
+### Signup
+
+POST /auth/signup
+
+Body:
+```json
+{
+"email": "user@example.com
+",
+"password": "strongpassword"
+}
+```
+
+Response:
+```json
+{
+"message": "User registered successfully",
+"email": "user@example.com
+"
+}
+```
+
+### Login
+
+POST /auth/login
+
+Body:
+```json
+{
+"email": "user@example.com
+",
+"password": "strongpassword"
+}
+```
+
+Response:
+```json
+{
+"access_token": "eyJhbGciOiJIUzI1NiIs..."
+}
+```
+
+Use the token from the response in the Authorization header to access protected routes:
+```
+Authorization: Bearer <access_token>
+```
+
+## Reports API
+
+A new Reports module was added. It provides analytics over the product dataset.
+
+### Get Percentage of Deleted Products
+
+GET /api/reports/percentage-of-deleted-products
+
+Authentication: ✅ Required (JWT Bearer Token)
+
+Headers:
+```
+Authorization: Bearer <access_token>
+```
+
+Example Response:
+```json
+{
+"deletedPercentage": 23
+}
+```
+
+This endpoint returns the percentage of products that have been soft-deleted (where deletedAt is set).
