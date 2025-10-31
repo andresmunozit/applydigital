@@ -104,4 +104,18 @@ export class ProductsService {
 		  this.logger.warn(`removeProductById: not found id=${id}`);
 		}
 	}
+
+	async getDeletedPercentage(): Promise<number> {
+		const [total, deleted] = await Promise.all([
+			this.repo.count({ withDeleted: true }),
+			this.repo
+				.createQueryBuilder('p')
+				.withDeleted()
+				.where('p.deletedAt IS NOT NULL')
+				.getCount(),
+		]);
+
+		if (total === 0) return 0;
+		return (deleted / total) * 100;
+	}
 }

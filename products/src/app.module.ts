@@ -12,6 +12,7 @@ import { ProductsModule } from './products/products.module';
 import { Product } from './products/product.entity';
 import { AuthModule } from './auth/auth.module';
 import { User } from './auth/user.entity';
+import { ReportsModule } from './reports/reports.module';
 
 @Module({
   imports: [
@@ -49,6 +50,7 @@ import { User } from './auth/user.entity';
     }),
     ProductsModule,
     AuthModule,
+    ReportsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
