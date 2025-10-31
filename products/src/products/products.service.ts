@@ -5,6 +5,7 @@ import { DataSource, Repository } from 'typeorm';
 import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
 import { Product } from './product.entity';
 import { SyncProductDto } from './dto/sync-product.dto';
+import { ListProductsDto } from './dto/list-products.dto';
 
 @Injectable()
 export class ProductsService {
@@ -63,4 +64,36 @@ export class ProductsService {
 			throw error;
 		});
     }
+
+	async listProducts(query: ListProductsDto)  {
+		const page = Math.max(1, query.page ?? 1);
+		const limit = Math.min(5, Math.max(1, query.limit ?? 5));
+		const skip = (page - 1) * limit;
+
+		const qb = this.repo.createQueryBuilder('p'); // soft-deleted excluded by default
+
+		if (query.name) qb.andWhere('p.name ILIKE :name', { name: `%${query.name}%` });
+		if (query.category) qb.andWhere('p.category ILIKE :category', { category: `%${query.category}%` });
+		if (query.brand) qb.andWhere('p.brand ILIKE :brand', { brand: `%${query.brand}%` });
+		if (query.model) qb.andWhere('p.model ILIKE :model', { model: `%${query.model}%` });
+		if (query.color) qb.andWhere('p.color ILIKE :color', { color: `%${query.color}%` });
+
+		if (query.minPrice != null) qb.andWhere('p.price >= :minPrice', { minPrice: query.minPrice });
+		if (query.maxPrice != null) qb.andWhere('p.price <= :maxPrice', { maxPrice: query.maxPrice });
+		if (query.currency) qb.andWhere('p.currency = :currency', { currency: query.currency });
+
+		qb.orderBy('p.name', 'ASC').addOrderBy('p.id', 'ASC').skip(skip).take(limit);
+
+		const [data, total] = await qb.getManyAndCount();
+
+		return {
+			data,
+			meta: {
+				page,
+				limit,
+				total,
+				pageCount: Math.ceil(total / limit) || 1,
+			},
+		};
+	}
 }
