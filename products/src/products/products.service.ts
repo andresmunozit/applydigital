@@ -73,6 +73,7 @@ export class ProductsService {
 		const qb = this.repo.createQueryBuilder('p'); // soft-deleted excluded by default
 
 		if (query.name) qb.andWhere('p.name ILIKE :name', { name: `%${query.name}%` });
+		if (query.sku) qb.andWhere('p.sku ILIKE :sku', { sku: `%${query.sku}%` });
 		if (query.category) qb.andWhere('p.category ILIKE :category', { category: `%${query.category}%` });
 		if (query.brand) qb.andWhere('p.brand ILIKE :brand', { brand: `%${query.brand}%` });
 		if (query.model) qb.andWhere('p.model ILIKE :model', { model: `%${query.model}%` });
@@ -95,5 +96,12 @@ export class ProductsService {
 				pageCount: Math.ceil(total / limit) || 1,
 			},
 		};
+	}
+
+	async removeProductById(id: number): Promise<void> {
+		const result = await this.repo.softDelete({ id });
+		if (!result.affected) {
+		  this.logger.warn(`removeProductById: not found id=${id}`);
+		}
 	}
 }

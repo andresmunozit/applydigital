@@ -378,6 +378,71 @@
 							"body": "{\n    \"data\": [\n        {\n            \"id\": 57,\n            \"sku\": \"VFO7TEUQ\",\n            \"name\": \"Acer ThinkPad X1\",\n            \"brand\": \"Acer\",\n            \"model\": \"ThinkPad X1\",\n            \"category\": \"Laptop\",\n            \"color\": \"Purple\",\n            \"price\": 740.78,\n            \"currency\": \"USD\",\n            \"stock\": 176\n        },\n        {\n            \"id\": 6,\n            \"sku\": \"T7JQPVWB\",\n            \"name\": \"Acer ZenBook 14\",\n            \"brand\": \"Acer\",\n            \"model\": \"ZenBook 14\",\n            \"category\": \"Laptop\",\n            \"color\": \"Black\",\n            \"price\": 125.43,\n            \"currency\": \"USD\",\n            \"stock\": 169\n        },\n        {\n            \"id\": 31,\n            \"sku\": \"GRSBSKHP\",\n            \"name\": \"Acer ZenBook 14\",\n            \"brand\": \"Acer\",\n            \"model\": \"ZenBook 14\",\n            \"category\": \"Laptop\",\n            \"color\": \"Blue\",\n            \"price\": 1788.46,\n            \"currency\": \"USD\",\n            \"stock\": 184\n        },\n        {\n            \"id\": 93,\n            \"sku\": \"9TISWIX8\",\n            \"name\": \"Apple MacBook Pro\",\n            \"brand\": \"Apple\",\n            \"model\": \"MacBook Pro\",\n            \"category\": \"Laptop\",\n            \"color\": \"Gray\",\n            \"price\": 103.38,\n            \"currency\": \"USD\",\n            \"stock\": 192\n        },\n        {\n            \"id\": 41,\n            \"sku\": \"XDQ9IMAX\",\n            \"name\": \"Asus Inspiron 15\",\n            \"brand\": \"Asus\",\n            \"model\": \"Inspiron 15\",\n            \"category\": \"Laptop\",\n            \"color\": \"Red\",\n            \"price\": 521.73,\n            \"currency\": \"USD\",\n            \"stock\": 30\n        }\n    ],\n    \"meta\": {\n        \"page\": 1,\n        \"limit\": 5,\n        \"total\": 13,\n        \"pageCount\": 3\n    }\n}"
 						}
 					]
+				},
+				{
+					"name": "products",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/products/57",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"57"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "New Request",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/api/products/57",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"api",
+										"products",
+										"57"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 31 Oct 2025 13:55:16 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								},
+								{
+									"key": "Content-Length",
+									"value": "0"
+								}
+							],
+							"cookie": [],
+							"body": ""
+						}
+					]
 				}
 			]
 		}

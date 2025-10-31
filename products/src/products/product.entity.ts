@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, PrimaryGeneratedColumn, DeleteDateColumn } from 'typeorm';
 
 @Entity()
 export class Product {
@@ -39,4 +39,7 @@ export class Product {
 
     @Column()
 	stock: number;
+
+    @DeleteDateColumn({ nullable: true })
+    deletedAt?: Date | null;
 }

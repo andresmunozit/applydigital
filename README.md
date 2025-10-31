@@ -55,5 +55,9 @@ CONTENTFUL_CONTENT_TYPE=
 BASE_URL=http://localhost:3000
 
 ```
-- In the Postman collection go to the `products/products` request and test using the different
-query param filters
+- In the Postman collection go to the `products/GET products` request and test product listing using
+the different query param filters
+
+- In the Postman collection go to the `products/DELETE products` for example `/api/products/57`.
+Soft delete has being implemented. When a product has the field `deletedAt` set, it won't be
+shown on product listing

@@ -14,6 +14,9 @@ export class ListProductsDto {
   name?: string;
 
   @IsOptional() @IsString()
+  sku?: string;
+
+  @IsOptional() @IsString()
   category?: string;
 
   @IsOptional() @IsString()
