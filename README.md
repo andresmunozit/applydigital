@@ -7,6 +7,9 @@ cd products
 cp .env.example .env
 
 # Populate .env
+
+docker compose up -d
+
 npm run start:dev
 
 ```
