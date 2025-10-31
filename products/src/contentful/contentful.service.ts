@@ -1,4 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import type { LoggerService } from '@nestjs/common';
+import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { AxiosError } from 'axios';
@@ -27,6 +29,8 @@ export class ContentfulService {
     constructor(
         private readonly httpService: HttpService,
         private configService: ConfigService,
+        @Inject(WINSTON_MODULE_NEST_PROVIDER)
+        private readonly logger: LoggerService,
     ){}
 
     async fetchProducts(): Promise<Product[]> {
@@ -41,14 +45,15 @@ export class ContentfulService {
                 headers: { 'Content-Type': 'application/json' }
             }).pipe(
                 catchError((error: AxiosError) => {
+                    this.logger.error(error.message);
                     return throwError(() => new Error(error.message));
                 })
             )
         )
 
         if (!response.data.items) {
-            // TODO: log error
-            throw new Error('unexpected response format');
+            const message = 'unexpected response format';
+            throw new Error(message);
         }
 
         return response.data.items.map(({ fields }) => fields);
