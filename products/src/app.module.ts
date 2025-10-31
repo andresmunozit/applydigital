@@ -10,6 +10,8 @@ import { TasksModule } from './tasks/tasks.module';
 import { ContentfulModule } from './contentful/contentful.module';
 import { ProductsModule } from './products/products.module';
 import { Product } from './products/product.entity';
+import { AuthModule } from './auth/auth.module';
+import { User } from './auth/user.entity';
 
 @Module({
   imports: [
@@ -42,10 +44,11 @@ import { Product } from './products/product.entity';
         database: config.get<string>('DB_NAME', 'postgres'),
         autoLoadEntities: true,
         synchronize: config.get<string>('DB_SYNC', 'true') === 'true',
-        entities: [Product],
+        entities: [Product, User],
       }),
     }),
     ProductsModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
