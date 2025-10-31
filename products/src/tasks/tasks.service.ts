@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Cron, CronExpression } from '@nestjs/schedule';
+import { Cron, CronExpression, Timeout } from '@nestjs/schedule';
 import type { LoggerService } from '@nestjs/common';
 import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
 import { ContentfulService } from 'src/contentful/contentful.service';
@@ -44,5 +44,10 @@ export class TasksService {
             this.logger.error('updating products:', error.message);
             throw error;
         }
+    }
+
+    @Timeout(0)
+    async fetchProductsOnBootstrap() {
+        await this.fetchProducts();
     }
 }
