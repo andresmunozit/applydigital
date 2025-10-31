@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TasksService } from './tasks.service';
+import { ContentfulModule } from 'src/contentful/contentful.module';
 
 @Module({
-  providers: [TasksService]
+  imports: [ContentfulModule],
+  providers: [TasksService],
 })
 export class TasksModule {}

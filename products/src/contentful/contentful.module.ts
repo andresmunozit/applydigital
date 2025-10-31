@@ -9,6 +9,7 @@ import { ContentfulService } from './contentful.service';
       maxRedirects: 5,
     })
   ],
-  providers: [ContentfulService]
+  providers: [ContentfulService],
+  exports: [ContentfulService],
 })
 export class ContentfulModule {}
